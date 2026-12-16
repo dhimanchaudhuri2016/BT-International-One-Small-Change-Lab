@@ -497,6 +497,162 @@ dialog>button:hover{background:#fcfaff;color:var(--purple)}
 @media(min-width:731px){
  #edges:has(.focuscol>.node:nth-of-type(5)) .focuscol:has(.node:nth-of-type(5)){max-height:360px;overflow-y:auto;padding:4px;scrollbar-width:thin}
 }
+/* The original connected journey, scoped so the comparison panel stays unchanged. */
+#flowHome{margin-top:19px}
+#serviceFlow{min-width:0;container:service / inline-size;--v1:#5514b4;--v1-line:#e2ddec;--v1-type:#23113b;--wire:#86749d;--amber:#854704;--coral:#a13232}
+#flowFull #serviceFlow{box-shadow:none;border:0;border-radius:0;padding:0;margin-top:20px}
+#flowFull #serviceTitle{font-size:17px}
+.sf-filters,.sf-guide,.sf-legend,.sf-legend span,.sf-label,.sf-control,.sf-direct,.sf-choice-title,.sf-lane-label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sf-filters button{border:1px solid #d9cce9;background:#fff;color:var(--v1-type);padding:8px 12px;font-size:14px;border-radius:8px}
+.sf-filters button[aria-pressed=true]{color:white;background:var(--v1);border-color:var(--v1)}
+.sf-filters button:hover,.sf-box:hover{filter:brightness(.96)}
+.sf-guide{justify-content:space-between;gap:3px 16px;margin:8px 0 9px}
+.sf-legend{font-size:12px;gap:5px 18px;color:#655d72}
+.sf-legend span{gap:6px}
+.sf-legend i{height:12px;width:12px;border-radius:3px;border:2px solid var(--v1);background:var(--v1)}
+.sf-legend i.is-up{border-color:#8c6aba;background:#f3edfb}
+.sf-legend i.is-down{border-color:#159680;background:#eef9f6}
+.sf-legend i.is-both{border-color:#159680;border-left:4px solid #8c6aba;background:#eef9f6}
+.sf-group+.sf-group{border-top:1px solid var(--v1-line);margin-top:15px;padding-top:13px}
+.sf-lane-label{font-size:11px;letter-spacing:1px;color:#6a4b91;font-weight:750;margin-bottom:7px}
+.sf-lane-label::after{content:"";height:1px;background:#eee9f5;flex:1}
+.sf-chain{display:flex;align-items:stretch;gap:7px;position:relative;min-width:0}
+.sf-chain+.sf-chain{margin-top:12px}
+.sf-chain:has(.sf-bend){margin-top:22px}
+.sf-bend{position:absolute;left:calc(10% - 12.8px);right:calc(10% - 12.8px);height:22px;top:-22px;pointer-events:none;color:#9886af}
+.sf-bend svg{width:100%;height:100%;display:block;overflow:visible}
+.sf-bend:after{content:"";border:4px solid transparent;border-bottom:0;border-top:6px solid currentColor;position:absolute;left:-4px;bottom:0}
+.sf-label .sf-seq{font-size:11px;color:inherit}
+.sf-part .sf-label:has(.sf-seq){column-gap:4px}
+.sf-box{white-space:normal;flex:1 1 0;flex-direction:column;color:var(--v1-type);text-align:left;align-items:start;justify-content:space-between;gap:5px;font-weight:650;min-height:67px;max-width:calc(20% - 25.6px);padding:10px 11px;border-radius:9px;background:#faf8fd;border:1px solid #d9cce9;line-height:1.39;font-size:14px;overflow-wrap:anywhere;scroll-margin:14px}
+.sf-box:hover{box-shadow:0 2px 6px #33106012;border-color:#9169bb}
+.sf-box.is-up{border:2px solid #8c6aba;background:#f3edfb;padding:9px 10px}
+.sf-box.is-down,.sf-box.is-both{border:2px solid #159680;background:#eef9f6;padding:9px 10px}
+.sf-box.is-both{border-left:5px solid #8c6aba;padding-left:7px}
+.sf-box.is-focus{background:#5514b4;color:#fff;border-color:#5514b4}
+.sf-box.is-focus small{color:#f1eaff}
+.sf-box small{font-size:11.5px;font-weight:550;line-height:1.35;display:flex;align-items:center;gap:5px;color:#645476}
+.sf-box small .icon{width:14px;height:14px;stroke-width:2}
+.sf-box small.merge{color:var(--amber)}
+.sf-box small.stop{color:var(--coral)}
+.sf-box small.early{color:#255c9f}
+.sf-box.is-focus small{color:#f1eaff}
+.sf-between{display:grid;place-items:center;color:#87789e;flex:none}
+.sf-between .icon{width:18px;height:18px;stroke-width:1.9}
+.sf-caption{margin-top:12px;font-size:12.5px}
+#activityFocus,#serviceLinks{border-top:1px solid var(--v1-line);margin-top:19px;padding-top:17px}
+#serviceLinks{padding-top:14px}
+#activityTitle{font-size:18px;overflow-wrap:anywhere;scroll-margin-top:20px}
+#activityTitle:focus:not(:focus-visible){outline:none}
+#activityHelp{margin:3px 0 12px}
+/* A decision has a yes path and an exception path returning to review. */
+.sf-trace{--gap:clamp(25px,3.6cqw,41px);--join:34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:minmax(96px,auto) var(--join) auto;position:relative;align-items:stretch;padding:17px 2px 15px;background-color:#fcfbfe;background-image:radial-gradient(#e3dfea .8px,transparent .95px);background-size:14px 14px;border-radius:12px;border:1px solid #ebe7f2;isolation:isolate}
+.sf-main{position:relative;display:flex;justify-content:center;align-items:stretch;grid-row:1;padding:0 calc(var(--gap) / 2);min-width:0}
+.sf-part{display:flex;width:100%;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;background:white;border:1.5px solid #baaacf;border-radius:9px;padding:11px 10px;font-size:13.5px;text-align:left;font-weight:600;line-height:1.35;overflow-wrap:anywhere;color:#2d2242;box-shadow:0 2px 3px #30145206}
+.sf-part>span:last-child{width:100%}
+.sf-seq{font-size:11px;letter-spacing:.07em;color:#745aa0;font-weight:700}
+.sf-activity .sf-label,.sf-choice-title{gap:5px;font-size:12px;font-weight:700;line-height:1.25}
+.sf-label .icon,.sf-choice-title .icon{width:15px;height:15px;stroke-width:2.1}
+.sf-part.sf-activity{background:var(--tint);border-color:var(--edge);color:var(--v1-type)}
+.sf-label,.sf-choice-title{color:var(--action)}
+.sf-activity.improve{--tint:#f4efff;--edge:#b396e2;--action:#5716b8}
+.sf-activity.early{--tint:#ecf4ff;--edge:#83a8da;--action:#205991}
+.sf-activity.merge{--tint:#fff7e5;--edge:#d6a859;--action:var(--amber)}
+.sf-activity.stop{--tint:#fff1f0;--edge:#db928b;--action:var(--coral)}
+.sf-activity.done{--tint:#eaf9f3;--edge:#69b79c;--action:#00674f}
+button.sf-part:is([aria-pressed=true],:hover){border-color:var(--action);box-shadow:0 0 0 1px var(--action)}
+button.sf-part[aria-pressed=true] .sf-label{font-weight:750}
+.sf-question{display:grid;place-items:center;width:100%;position:relative;min-height:98px}
+.sf-question svg{position:absolute;width:100%;height:100%;inset:0}
+.sf-question span{position:relative;text-align:center;max-width:70%;color:#412972;font-weight:650;line-height:1.15;text-wrap:balance;font-size:13px}
+.sf-wire{position:absolute;top:50%;left:calc(100% - var(--gap) / 2);width:var(--gap);height:1.5px;display:block;background:var(--wire)}
+.sf-wire:after,.sf-no:after,.sf-return:after{content:"";position:absolute;top:50%;right:0;transform:translateY(-50%);width:0;height:0;border:4px solid transparent;border-left:6px solid var(--wire);border-right:0}
+.sf-wire b,.sf-no b{position:absolute;font-size:11px;background:#fcfbfe;padding:0 2px;line-height:1.3;color:#54406f;font-weight:650;white-space:nowrap}
+.sf-wire b{bottom:4px;left:50%;transform:translateX(-50%)}
+.sf-no{position:relative;grid-column:3;grid-row:2;justify-self:center;border-left:1.5px solid var(--wire)}
+.sf-no b{left:5px;top:50%;transform:translateY(-50%)}
+.sf-no:after{top:auto;right:auto;bottom:1px;left:-1px;transform:translateX(-50%) rotate(90deg)}
+.sf-return{grid-column:2;grid-row:3;align-self:start;position:relative;left:50%;top:calc(-1 * var(--join));width:50%;height:calc(50% + var(--join));border:1.5px dashed var(--wire);border-right:0;border-top:0;border-bottom-left-radius:9px}
+.sf-return:after{top:1px;left:-1px;right:auto;transform:translateX(-50%) rotate(-90deg)}
+.sf-loop{grid-column:3 / 6;grid-row:3;display:flex;gap:8px;background:#fff;position:relative;border:1px solid #dcd2e9;border-radius:11px;margin-right:calc(var(--gap) / 2);padding:6px}
+.sf-loop .sf-part{flex:1 1 0;min-width:0;padding:9px 11px;gap:5px;font-size:13px}
+.sf-loop-title{grid-column:1;grid-row:3;align-self:center;justify-self:center;font-size:12px;color:var(--muted);font-weight:550;display:flex;gap:6px;align-items:center;text-align:left}
+.sf-loop-title .icon{width:16px}
+.sf-choice{padding:14px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.sf-choice-text{min-width:0;flex:1}
+.sf-choice-text p{font-size:14px;line-height:1.52;margin-top:5px;color:#372d48}
+.sf-choice-text .note{display:block;margin-top:5px;font-size:12px}
+.sf-choice .mini{flex:none;max-width:100%;min-height:37px;white-space:normal}
+.sf-choice .mini .icon{width:16px}
+.sf-choice-title{font-size:13px}
+.sf-choice-title span{color:var(--muted);font-weight:500}
+.sf-control{color:#5b516b;font-size:12.5px;gap:7px;align-items:flex-start;flex-wrap:nowrap}
+.sf-control .icon{color:#725591;flex:none;height:16px;width:16px;margin-top:1px}
+#serviceLinks summary{font-weight:600;color:var(--purple);font-size:13px;min-height:26px}
+#directNames{display:grid;gap:9px;margin-bottom:15px}
+.sf-direct{gap:6px;font-size:12px;color:#605472}
+.sf-direct strong{min-width:80px}
+.sf-direct button{border:1px solid var(--v1-line);border-radius:6px;padding:5px 8px;font-size:12px;text-align:left;font-weight:500}
+.sf-direct button:hover{color:var(--purple);background:#f6f1fd}
+#interfaceTitle{font-size:14px;letter-spacing:-.015em}
+#serviceFlow button,#serviceFlow summary{scroll-margin-block:16px 96px}
+@container service (max-width:820px){
+ .sf-chain{gap:4px}
+ .sf-between .icon{width:15px}
+ .sf-box{font-size:13px;padding-inline:8px;max-width:calc(20% - 18.4px)}
+ .sf-bend{left:calc(10% - 9.2px);right:calc(10% - 9.2px)}
+ .sf-label:has(.sf-seq) .icon{display:none}
+ .sf-box small{font-size:11px}
+ .sf-trace{--gap:25px}
+ .sf-part,.sf-loop .sf-part{font-size:12.5px;padding:8px}
+ .sf-question span,.sf-activity .sf-label{font-size:11.5px}
+ .sf-loop-title{font-size:11px}
+}
+@container service (max-width:703px){
+ .sf-chain{gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#cebfdf #f9f6fd;scroll-snap-type:x proximity;padding:4px;margin-inline:-4px}
+ .sf-chain+.sf-chain{margin-top:6px}
+ .sf-box{flex:1 0 138px;max-width:185px;scroll-snap-align:start}
+ .sf-bend{display:none}
+ .sf-main:nth-child(3):after{content:"";position:absolute;right:0;width:max(0px,calc(50% - 87.5px));top:50%;border-top:1.5px solid var(--wire)}
+ .sf-legend{gap:4px 10px;font-size:11.5px}
+ .sf-trace{--vertical:23px;--join:38px;grid-template-columns:minmax(0,1fr) var(--join) minmax(0,1fr);grid-template-rows:auto var(--vertical) auto var(--vertical) minmax(92px,auto) var(--vertical) auto var(--vertical) auto;padding:12px}
+ .sf-main{grid-column:1;grid-row:var(--row);padding:0}
+ .sf-main:nth-child(3){align-self:stretch}
+ .sf-question{min-height:95px;max-width:175px}
+ .sf-question span{font-size:12px}
+ .sf-part,.sf-loop .sf-part{font-size:13px;padding:10px;gap:4px}
+ .sf-wire{height:var(--vertical);width:1.5px;top:100%;left:50%}
+ .sf-wire:after{bottom:1px;top:auto;left:0;right:auto;transform:translateX(-50%) rotate(90deg)}
+ .sf-wire b{left:6px;top:50%;bottom:auto;transform:translateY(-50%)}
+ .sf-no{grid-column:2;grid-row:5;width:100%;height:0;border-top:1.5px solid var(--wire);border-left:none;align-self:center}
+ .sf-no b{left:50%;top:auto;bottom:4px;transform:translateX(-50%)}
+ .sf-no:after{bottom:auto;top:-1px;right:0;left:auto;transform:translateY(-50%)}
+ .sf-loop{grid-row:5 / 9;grid-column:3;display:flex;flex-direction:column;margin:0;gap:6px;padding:4px;align-self:stretch}
+ .sf-loop .sf-part{flex:1 0 auto;width:100%;padding:8px}
+ .sf-loop-title{grid-row:1;grid-column:3}
+ .sf-return{grid-row:3 / 5;grid-column:2 / 4;left:0;top:0;height:100%;width:calc((100% + var(--join)) / 2);border:0}
+ .sf-return:before{content:"";position:absolute;top:calc(50% - var(--vertical) / 2);inset-inline:0;bottom:0;border-top:1.5px dashed var(--wire);border-right:1.5px dashed var(--wire);border-radius:0 9px 0 0}
+ .sf-return:after{top:calc(50% - var(--vertical) / 2 + 1px);left:0;transform:translateY(-50%) rotate(180deg)}
+ .sf-choice{align-items:flex-start;flex-direction:column;gap:9px}
+ .sf-filters button{font-size:13px;padding:7px 11px}
+ .sf-guide{gap:0}
+ #activityFocus .top{gap:8px}
+ #activityHelp{margin-top:7px}
+}
+@container service (max-width:380px){
+ .sf-trace{padding:8px;--join:31px}
+ .sf-part,.sf-loop .sf-part{font-size:12px;padding:8px 6px}
+ .sf-loop .sf-part{padding:8px 5px}
+ .sf-filters{gap:5px;width:100%}
+ .sf-filters button{font-size:12px;padding:7px 5px;flex:auto}
+ .sf-box{flex-basis:128px}
+ .sf-legend{font-size:11px}
+ .sf-label{gap:4px}
+ .sf-label .icon{width:13px}
+ .sf-question span{font-size:11px;max-width:75%}
+ .sf-loop-title{flex-direction:column;gap:1px}
+}
+
 </style>
 </head>
 <body>
@@ -573,14 +729,7 @@ dialog>button:hover{background:#fcfaff;color:var(--purple)}
         </div>
         <div class="summary" id="studioMetrics"></div>
       </div>
-      <div data-pane="explore:map" hidden>
-        <div class="top tiny"><div class="switch" role="group" aria-label="Process state" data-tabs="diagram">
-          <button data-tab="current" aria-pressed="true">Today</button><button data-tab="future" aria-pressed="false">With the change</button>
-        </div><button class="text-btn" id="networkView" data-go="journey" data-open="connections:network">Full journey map <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div>
-        <div class="diagram scroller" id="asMap" data-pane="diagram:current" tabindex="0" aria-label="Current process"></div>
-        <div class="diagram scroller" id="futureMap" data-pane="diagram:future" tabindex="0" aria-label="Proposed process" hidden></div>
-        <p class="note">Select a connected process to explore it. Dashed lines show possible handovers. Mandatory checks stay in place.</p>
-      </div>
+      <div data-pane="explore:map" id="flowFull" hidden></div>
     </section>
 
     <section class="page panel" id="journey" aria-labelledby="title" hidden>
@@ -606,6 +755,52 @@ dialog>button:hover{background:#fcfaff;color:var(--purple)}
         <button class="text-btn" id="networkFocus" data-go="studio" data-open="explore:overview">Compare this process <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
       </div>
     </section>
+
+    <div id="flowHome" hidden>
+      <section class="panel" id="serviceFlow" aria-labelledby="serviceTitle">
+        <div class="top service-top">
+          <h2 id="serviceTitle">Connected service journey</h2>
+          <div class="sf-filters" role="group" id="serviceFilters" aria-label="Filter connected processes">
+            <button data-lane="All">All</button><button data-lane="L2C">L2C</button><button data-lane="T&amp;T">T&amp;T</button><button data-lane="T2R">T2R</button><button data-lane="Shared">Shared</button>
+          </div>
+        </div>
+        <div class="sf-guide">
+          <div class="sf-legend" aria-label="Process colours">
+            <span><i class="is-focus"></i>Selected</span>
+            <span><i class="is-up"></i>Upstream</span>
+            <span><i class="is-down"></i>Downstream</span>
+            <span><i class="is-both"></i>Both</span>
+          </div>
+          <button class="text-btn" id="goSteps">See process steps <svg class="icon" aria-hidden="true"><use href="#ic-chevronDown"/></svg></button>
+        </div>
+        <div id="servicePaths" aria-label="Connected processes"></div>
+        <p class="note sf-caption">Choose a process to see its steps. Arrows show possible handovers. Each label suggests one change to explore.</p>
+        <div id="activityFocus">
+          <div class="top">
+            <h3 id="activityTitle" tabindex="-1"></h3>
+            <div class="switch" role="group" aria-label="Process state" data-tabs="diagram">
+              <button data-tab="current" aria-pressed="true">As is</button>
+              <button data-tab="future" aria-pressed="false">With the change</button>
+            </div>
+          </div>
+          <p class="note" id="activityHelp"></p>
+          <div id="activityDiagram" role="group" aria-labelledby="activityTitle" aria-describedby="activityHelp"></div>
+          <div id="activityChoice"></div>
+          <div class="sf-control"><svg class="icon" aria-hidden="true"><use href="#ic-shield"/></svg><span id="activityGuard"></span></div>
+        </div>
+        <details id="serviceLinks">
+          <summary><svg class="icon" aria-hidden="true"><use href="#ic-flow"/></svg><span id="serviceCount"></span><svg class="icon" aria-hidden="true"><use href="#ic-chevronDown"/></svg></summary>
+          <div id="directNames"></div>
+          <div class="top">
+            <h4 id="interfaceTitle">Handovers today</h4>
+            <button class="text-btn" id="networkView" data-go="journey" data-open="connections:network">Full journey map <svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+          </div>
+          <div class="diagram scroller" id="asMap" data-pane="diagram:current" tabindex="0" aria-label="Current handovers"></div>
+          <div class="diagram scroller" id="futureMap" data-pane="diagram:future" tabindex="0" aria-label="Proposed handovers" hidden></div>
+          <p class="note" id="flowEvidence"></p>
+        </details>
+      </section>
+    </div>
 
     <section class="page" id="strategy" aria-labelledby="title" hidden>
       <div class="routes">
@@ -741,7 +936,7 @@ dialog>button:hover{background:#fcfaff;color:var(--purple)}
 <dialog id="guide" aria-labelledby="guideTitle">
   <div class="top"><h2 id="guideTitle">How to use the lab</h2><button id="closeGuide" class="icon-only" aria-label="Close guide"><svg class="icon" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
   <p>Start with a repeated task. Follow the steps or jump to any section from the menu.</p>
-  <button data-go="studio"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#ic-search"/></svg></span><span><b>Find it</b>Pick a process and see who passes work to whom.</span><svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+  <button data-go="studio"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#ic-search"/></svg></span><span><b>Find it</b>Choose a process and follow the arrows below the comparison. Select a highlighted step to explore a change.</span><svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
   <button data-go="workshop"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#ic-edit"/></svg></span><span><b>Change it</b>Choose one action and describe how it would work.</span><svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
   <button data-go="assumptions"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#ic-chart"/></svg></span><span><b>Measure it</b>Adjust time, volume and adoption, then review the impact.</span><svg class="icon" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
   <p class="note">Your edits stay with you as you move between steps. Save an idea in this browser or export a CSV to keep a separate copy.</p>
@@ -852,7 +1047,8 @@ function selectTab(group,value){
   controls.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===value));
   all(`[data-pane^="${group}:"]`).forEach(p=>p.hidden=p.dataset.pane!==group+':'+value);
   if(group==='connections'&&value==='network')drawNetwork();
-  if(group==='explore'&&value==='map')drawDiagram();
+  if(group==='explore'||group==='connections')updateServiceFlow();
+  if(group==='diagram')renderActivity();
   if(group==='wider')updateWider();
 }
 function menu(open,restore=false){
@@ -868,6 +1064,7 @@ function navigate(id,record=true,focus=true){
   if(!valid(id))id='studio';
   if($('guide').open)$('guide').close();
   hideToast();menu(false);
+  if(current!==id)previewAction=null;
   current=id;
   if(record&&location.hash!=='#'+id){
     // Local file viewers can restrict history updates. The in-page controls still work.
@@ -898,7 +1095,7 @@ function navigate(id,record=true,focus=true){
   if(id==='widerPanel')drawWider();
   if(id==='savedScenarios')drawLog();
   if(id==='journey'&&tabs.connections==='network')drawNetwork();
-  if(id==='studio'&&tabs.explore==='map')drawDiagram();
+  updateServiceFlow();
   if(id==='journey'&&tabs.connections==='all')drawMap();
   if(focus)$('title').focus({preventScroll:true});
   window.scrollTo(0,0);
@@ -1156,7 +1353,7 @@ function update(){
   let p=params();
   $('finNote').innerHTML=`<h3>How this is estimated</h3><p>${fmt(p.fh)} productive hours per FTE · ${gbp(p.rate)} annual labour cost · ${fmt(p.rel*100)}% conversion · ${fmt(p.months)} months this year</p><p class="note">${c.known?'':'Enter annual volume for a financial estimate. '}These figures show potential labour savings before delivery and running costs. Validate the assumptions and capacity release with Finance and the process owner.</p>`;
   drawEdges(c);
-  if(current==='studio'&&tabs.explore==='map')drawDiagram();
+  if(current==='studio'||current==='journey')updateServiceFlow();
   if(current==='journey'&&tabs.connections==='network')drawNetwork();
   if(current==='widerPanel')drawWider();
 }
@@ -1235,6 +1432,232 @@ function drawWider(){
   $('widerReset').onclick=()=>{widerDrafts[selected]=widerDefaults(selected);widerCurrent=null;drawWider()};
   selectTab('wider',tabs.wider||'ideas');
 }
+/* Each arrow follows a possible handover in the public examples. */
+const servicePaths={
+  L2C:[
+    ['p01','p02','p03','p04','p05'],
+    ['p06','p07','p08','p09','p10'],
+    ['p11','p12','p13','p14','p15'],
+    ['p16','p17','p18','p19','p20'],
+    ['p21','p22','p23','p24']
+  ],
+  'T&T':[
+    ['p17','p18','p19','p20','p21'],
+    ['p33','p34','p35']
+  ],
+  T2R:[
+    ['p25','p26','p27','p28','p29'],
+    ['p30','p31','p32','p33']
+  ],
+  Shared:[
+    ['p18','p19','p20','p21'],
+    ['p22','p23','p24','p25'],
+    ['p30','p31','p32','p33'],
+    ['p34','p35','p36']
+  ]
+};
+function serviceLane(d){
+  if(d.id==='p34')return 'T&T';
+  if(servicePaths.T2R.flat().includes(d.id))return 'T2R';
+  if(servicePaths.L2C.flat().includes(d.id)&&!['p19','p20'].includes(d.id))return 'L2C';
+  return d.lane;
+}
+/* These short scenarios use fictional examples, as in the existing public catalogue.
+   Entry, review, decision, next step, outcome, two examples of rework, then possible changes. */
+const activities={
+ p01:['Take the enquiry','Check the sites and services','Scope clear?','Agree the dates','Pass to the bid team','Separate questions about sites and dates','Ask again for a confirmed location','Record sites, services and dates at first contact','Send one request for all missing site and service details','Use the recorded location unless the customer changes it'],
+ p02:['Receive the opportunity','Read the sales notes','Facts current?','Assess the opportunity','Record the bid decision','Several teams ask Sales for details','Repeat the initial qualification','Record the decision and any open questions','Send one list of open questions to Sales','Reuse the current qualification notes and check gaps only'],
+ p03:['Read the tender','Collect requirements','Brief clear?','Prepare a response','Review the bid','Separate queries from bid contributors','Repeat a question already answered','Give each open requirement an owner','Send one list of tender questions to the customer','Reuse valid answers already in the tender response'],
+ p04:['Receive the enquiry','Check site availability','Site covered?','Assess the available options','Prepare the quote','Separate site and service queries','Request the same coverage result again','Check availability when the enquiry arrives','Ask for site and service details together','Use an existing coverage check if the site and scope still match'],
+ p05:['Receive the brief','Check support needs','Scope clear?','Draft the proposal','Review the offer','Separate questions about hours and owners','Ask again for agreed support hours','Add support hours and responsibilities to the brief','Confirm hours and responsibilities in one discussion','Use the agreed support hours if requirements are unchanged'],
+ p06:['Receive the request','Review the contract terms','Terms clear?','Assess exceptions','Record the decision','Separate queries about the same clause','Redo an unchanged terms review','Record the approval date and link the terms','Send one list of queries to the contract owner','Use the previous decision and review changes or exceptions'],
+ p07:['Receive the request','Check site, scope and date','Brief ready?','Assign the design team','Confirm the next action','Separate messages about missing details','Request an attached document again','Mark the missing details on the request','Ask for all missing details in one message','Use valid documents already attached to the request'],
+ p08:['Receive the design brief','Review support needs','Needs clear?','Draft the design','Confirm responsibilities','Separate queries about support and escalation','Ask again for current contacts','Confirm support needs at the first discussion','Collect support hours and contacts in one review','Reuse current contacts and confirm any changes'],
+ p09:['Receive the request','Review site details','Inputs ready?','Assign a designer','Prepare the design','Separate queries from designers','Recollect the same site information','Check site and service details before assigning work','Send one list of missing site and service details','Reuse the confirmed site record unless the scope changes'],
+ p10:['Receive the site details','Review supplier quotes','Quote valid?','Compare the options','Pass the costs to Pricing','Several requests to one supplier','Requote the same service and site','Record the quote expiry date and service scope','Group all pricing questions into one supplier request','Use the existing quote if it is valid and covers the same scope'],
+ p11:['Collect cost inputs','Review supplier costs','Costs clear?','Agree the price','Complete commercial review','Several reviewers contact one supplier','Request a cost already on file','Record the version and owner of each cost','Send one set of questions through the pricing owner','Use valid cost evidence already supplied for this quote'],
+ p12:['Receive the accepted quote','Check the site address','Details match?','Create the order','Confirm the order details','Separate returns for address and quote issues','Request a verified address again','Confirm address and quote reference before creating the order','Return all address and quote discrepancies together','Reuse the verified address if the order matches the quote'],
+ p13:['Start the project','Review dependencies','Owners clear?','Plan the work','Track the milestones','Separate status chases for one task','Resend an unchanged progress report','Give each dependency an owner and a date','Ask for open actions in one project update','Refer to the agreed update when the status has not changed'],
+ p14:['Receive the order reference','Read the latest update','Status known?','Confirm the delivery date','Update the order','Parallel supplier chases','Ask again for a confirmed date','Record the supplier reference and next update date','Use one contact to request the outstanding order updates','Read the latest confirmed status before chasing the supplier'],
+ p15:['Plan the installation','Check the site brief','Brief agreed?','Coordinate the work','Confirm installation','Several versions of site instructions','Ask again for a confirmed access time','Mark the agreed version and site owner','Share one installation brief through the site lead','Use the agreed access time unless the booking has changed'],
+ p16:['Schedule the work','Check the device reference','Record valid?','Prepare the configuration','Verify the result','Separate queries for site and device references','Request a confirmed device ID twice','Check the device and site when scheduling','Resolve the site and device questions in one request','Reuse a verified device reference when the site record matches'],
+ p17:['Run the service tests','Record the results','Proof ready?','Review the evidence','Confirm acceptance','Separate requests for missing results','Repeat a test with valid evidence','Record each test, its result and the evidence link','Send one list of missing results to the test team','Use valid results and retain all required independent tests'],
+ p18:['Receive the service record','Review readiness','Proof ready?','Check open issues','Confirm readiness','Separate requests for acceptance evidence','Ask for results already accepted','Link test evidence to the readiness record','Send one request for all missing acceptance evidence','Reuse accepted test evidence and verify outstanding checks'],
+ p19:['Receive asset details','Match assets to sites','IDs match?','Register the assets','Confirm the update','Separate requests for asset and site IDs','Recollect a verified asset number','Record the site and asset reference together','Collect asset and site identifiers in one handover','Reuse verified asset identifiers and investigate mismatches'],
+ p20:['Prepare the handover','Check the service record','ID valid?','Review the service','Accept the handover','Separate queries about missing identifiers','Request an attached service record again','Check the service ID before the handover meeting','Ask for all missing inventory details in one request','Use the existing service record when its identifier is current'],
+ p21:['Confirm delivery','Review the start date','Date agreed?','Record the service details','Inform Billing','Separate updates about service and date','Request a confirmed start date twice','Record the service ID and start date together','Send Billing one confirmation with the service and start date','Refer to the agreed start date if delivery has not changed'],
+ p22:['Receive the handover','Check the billing start date','Dates match?','Validate the first bill','Pass to invoicing','Several requests for billing details','Ask again for the approved date','Link the agreed start date to the billing record','Ask the delivery owner about all date discrepancies together','Use the approved start date and investigate discrepancies'],
+ p23:['Collect the invoice items','Review corrections','Items agreed?','Prepare the invoice','Complete invoice approval','Separate corrections to one invoice','Ask twice for the same correction','Record the reference and reason for each correction','Give the invoice owner one list of corrections','Use the latest agreed correction and keep the approval check'],
+ p24:['Receive a billing query','Review the welcome details','Date clear?','Explain the first bill','Confirm the answer','Several contacts for one billing query','Ask for the same billing date again','Include the date and contact in the welcome message','Give the customer one reply covering all billing questions','Refer to the agreed start date if it is still valid'],
+ p25:['Take the customer call','Record the fault','Details clear?','Confirm the impact','Pass on the ticket','Separate messages to the incident team','Call back for known site details','Capture site, symptoms and impact at first contact','Send one fault summary to the incident team','Use the site details already confirmed during the call'],
+ p26:['Log and categorise the incident','Triage the fault and check impact','Details clear?','Assign and investigate','Confirm resolution and close','Separate diagnostic questions','Ask again for results on the ticket','Record the symptom, impact and next action together','Ask for all outstanding diagnostic details in one request','Reuse current results and repeat only missing or required checks'],
+ p27:['Receive the ticket','Review the first checks','Results clear?','Assess the fault','Send to the resolver','Separate alerts and test updates','Repeat a valid network check','Mark the time and result of each check','Send alerts, results and open questions in one handover','Use current test results unless another check is required'],
+ p28:['Receive the fault','Review the first test results','Proof ready?','Investigate the fault','Confirm resolution','Separate messages about test results','Request the same results again','Attach test results when assigning the fault','Send the specialist one summary of checks and open questions','Use the existing results when they are current and conclusive'],
+ p29:['Identify a recurring fault','Find related incidents','Links clear?','Investigate the cause','Agree the next action','Separate requests for incident histories','Rebuild an existing fault timeline','Link incidents and record the next investigation step','Request all missing incident details in one exchange','Use the verified incident history and add only new findings'],
+ p30:['Receive a change request','Review risk and test evidence','Evidence valid?','Assess any changes','Confirm the decision','Separate returns for missing evidence','Request approved evidence again','Link each approval to the relevant evidence','Return one list of missing items to the requester','Use valid evidence and check what has changed since approval'],
+ p31:['Define the release','Review affected services','List agreed?','Plan the release','Confirm the schedule','Conflicting lists from several teams','Recreate a list that is still valid','Give the service list a named owner and review date','Agree one service list with one owner','Use the agreed service list and check only changes or gaps'],
+ p32:['Plan the maintenance window','Check device records','List current?','Resolve discrepancies','Confirm the assets','Separate questions about device records','Request confirmed device IDs again','Check the device list when planning the window','Send one list of discrepancies to the inventory owner','Reuse current identifiers and investigate any mismatches'],
+ p33:['Collect the approved scope','Check devices and versions','Lists match?','Review test evidence','Confirm readiness','Separate readiness queries','Rebuild a verified device list','Record devices, versions and evidence in one checklist','Send one list of readiness questions to the owner','Use the verified list for unchanged devices and keep required checks'],
+ p34:['Receive the service review','Check transition results','Issues clear?','Agree open actions','Confirm the review outcome','Separate follow-ups about one issue','Repeat an existing service review','Record open issues and their owners together','Agree one list of unresolved issues with Operations','Use the existing review and follow up only on open issues'],
+ p35:['Receive a disconnection request','Check the service and date','Date agreed?','Confirm the request','Notify the teams','Separate calls about the end date','Ask again for an agreed date','Link the agreed end date to the service record','Have one owner confirm and share the disconnection date','Reuse the agreed date and retain customer authorisation checks'],
+ p36:['Review project milestones','Check delivery records','Proof ready?','Reconcile open items','Confirm project closure','Separate chases for closure evidence','Reopen a task for evidence on file','Check delivery records at each milestone','Send one request for missing closure records','Reuse the evidence already recorded for completed tasks']
+};
+const mergedStep=Object.fromEntries(Object.entries(activities).map(([id,row])=>[id,row[8]]));
+function publicSuggestion(d,m){
+  if(d.action===m)return d.change;
+  const example=activities[d.id];
+  if(m==='Move earlier')return 'At the start of the activity, '+example[1].toLowerCase()+'. Keep the final decision and all required checks.';
+  return example[{'Enhance':7,'Merge handoff':8,'Stop repeat':9}[m]]+'.';
+}
+
+/* Reuse one live flow in the overview, the focused map and the connections view. */
+const flowAction={
+  Enhance:{short:'Improve',className:'improve',label:'Improve the step'},
+  'Move earlier':{short:'Move earlier',className:'early',label:'Move the check earlier'},
+  'Merge handoff':{short:'Merge',className:'merge',label:'Merge handoffs'},
+  'Stop repeat':{short:'Remove repeat',className:'stop',label:'Remove a repeat'}
+};
+let laneFilter=serviceLane(byId[selected]),flowKey='',previewAction=null,keepFilter=false;
+function revealActivity(){
+  $('activityTitle').focus({preventScroll:true});
+  $('activityTitle').scrollIntoView({block:'start'});
+}
+function pathNode(id){
+  const d=byId[id],centre=byId[selected],up=centre.up.includes(id),down=centre.down.includes(id);
+  const relation=id===selected?'focus':up&&down?'both':up?'up':down?'down':'other';
+  const hint={focus:'Selected',up:'Upstream',down:'Downstream',both:'Upstream and downstream',other:''}[relation];
+  const a=id===selected?mode:d.action,meta=flowAction[a];
+  return `<button class="sf-box is-${relation}" data-flow-id="${id}" aria-pressed="${id===selected}" title="${esc([d.name,hint,meta.label].filter(Boolean).join(' · '))}"><span>${esc(d.name)}</span><small class="${meta.className}">${icon(actions[a][0])}${meta.short}</small></button>`;
+}
+function drawRow(row,index,rows){
+  const prev=rows[index-1];
+  const wraps=prev?.length===5&&byId[prev[4]].down.includes(row[0]);
+  const link=wraps?'<span class="sf-bend" aria-hidden="true"><svg preserveAspectRatio="none" viewBox="0 0 500 22"><path d="M500 0 V6 Q500 11 495 11 H5 Q0 11 0 16 V22" vector-effect="non-scaling-stroke" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></span>':'';
+  return `<div class="sf-chain">${link}${row.map(pathNode).join(`<span class="sf-between" aria-hidden="true">${icon('arrow')}</span>`)}</div>`;
+}
+function showServicePaths(){
+  all('#serviceFilters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lane===laneFilter));
+  const lanes=laneFilter==='All'?Object.keys(servicePaths):[laneFilter];
+  $('servicePaths').innerHTML=lanes.map(lane=>`<div class="sf-group" aria-label="${esc(lane)}">${lanes.length===1?'':`<div class="sf-lane-label">${esc(lane)}</div>`}${servicePaths[lane].map(drawRow).join('')}</div>`).join('');
+  for(const row of all('.sf-chain',$('servicePaths'))){
+    const next=row.querySelector('.is-focus');
+    if(next&&row.scrollWidth>row.clientWidth)row.scrollLeft=next.getBoundingClientRect().left-row.getBoundingClientRect().left-(row.clientWidth-next.offsetWidth)/2;
+  }
+}
+function ideaForAction(c,m){
+  const d=byId[selected];
+  if(c.mode===m&&c.custom.trim())return {text:c.custom.trim(),applied:true,route:c.track};
+  const prior=c.track==='small'?otherActions.get(actionKey(m)):drafts[key(selected,'small')];
+  if(prior?.mode===m&&prior.custom?.trim())return {text:prior.custom.trim(),existing:prior,route:'small'};
+  if(m===d.action)return {text:d.change,route:'small',isDefault:true};
+  return {text:publicSuggestion(d,m),route:'small'};
+}
+function traceButton(m,text,active,number=''){
+  const meta=flowAction[m];
+  return `<button type="button" class="sf-part sf-activity ${meta.className}" data-suggestion="${m}" aria-pressed="${active===m}" aria-controls="activityChoice"><span class="sf-label">${number?'<span class="sf-seq">'+number+'</span>':''}${icon(actions[m][0])}${meta.short}</span><span>${esc(text)}</span></button>`;
+}
+function changedPart(label,text,number=''){
+  return `<div class="sf-part sf-activity done"><span class="sf-label">${number?'<span class="sf-seq">'+number+'</span>':''}${icon('check')}${label}</span><span>${esc(text)}</span></div>`;
+}
+function traceStep(no,text){
+  return `<div class="sf-part"><span class="sf-seq">${no}</span><span>${esc(text)}</span></div>`;
+}
+function renderActivity(){
+  const c=calc(),d=byId[selected],m=previewAction||c.mode,meta=flowAction[m],idea=ideaForAction(c,m);
+  const [start,review,question,pass,end,merge,repeat,better]=activities[selected];
+  const first=['Enhance','Move earlier'].includes(m)?m:d.action==='Move earlier'?'Move earlier':'Enhance';
+  const future=tabs.diagram==='future';
+  const decision=`<div class="sf-question"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="80,1 159,50 80,99 1,50" fill="#f6f2fe" stroke="#9575c9" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span>${esc(question)}</span></div>`;
+  let a=traceStep('01',start),b=traceButton(first,review,m,'02'),exceptions=traceButton('Merge handoff',merge,m)+traceButton('Stop repeat',repeat,m);
+  if(future){
+    const custom=idea.text!==publicSuggestion(d,m);
+    b=traceStep('02',review);
+    if(m==='Move earlier'){
+      a=changedPart('Earlier check',custom?start+' · '+review:better,'01');
+      b=traceStep('02','Review any remaining gaps');
+    }
+    if(m==='Enhance')b=changedPart(idea.route==='tech'?'Assisted':'Improved',custom?review:better,'02');
+    if(m==='Merge handoff')exceptions=changedPart('Merged',custom?'One coordinated handover for outstanding items':mergedStep[selected]);
+    if(m==='Stop repeat')exceptions=changedPart('Repeat removed',custom?'Follow up only on gaps or required checks':activities[selected][9]);
+    if(m==='Enhance'||m==='Move earlier')exceptions=traceStep('If needed','Resolve outstanding questions and check again');
+  }
+  const cells=[a,b,decision,traceStep('03',pass),traceStep('04',end)];
+  $('activityTitle').textContent=d.name;
+  $('activityHelp').textContent=future?
+    (idea.applied?'Your scenario shows one change. Required checks still apply.':'Preview only. Use this change to update your scenario.'):
+    'Select a highlighted step to see how it could change. The return path shows possible rework.';
+  $('activityDiagram').innerHTML=`<div class="sf-trace">${cells.map((cell,i)=>`<div class="sf-main" style="--row:${2*i+1}">${cell}${i===4?'':`<span class="sf-wire">${i===2?'<b>Yes</b>':''}</span>`}</div>`).join('')}<span class="sf-no"><b>No</b></span><span class="sf-return" aria-hidden="true"></span><span class="sf-loop-title">${icon('repeat')}${future?'Exceptions':'Possible rework'}</span><div class="sf-loop">${exceptions}</div></div>`;
+  const caption=idea.applied?'Your change':idea.existing?'Your draft':'Suggestion';
+  const note=idea.applied?'':(idea.route!==track?'Opens in Ways of working. ':'')+(idea.existing?'Open this draft with its time estimates.':idea.isDefault?'Uses the lab’s starting estimates.':'Enter your own time estimates for this suggestion.');
+  $('activityChoice').innerHTML=`<div class="sf-choice"><div class="sf-choice-text" role="status"><div class="sf-choice-title sf-activity ${meta.className}">${icon(actions[m][0])}${esc(meta.label)}<span>· ${caption}</span></div><p>${esc(idea.text)}</p>${note?`<small class="note">${note}</small>`:''}</div><button class="mini" data-use-idea="${m}">${idea.applied?'Edit change':idea.existing?'Open draft':'Use this change'} ${icon(idea.applied?'edit':'arrow')}</button></div>`;
+  $('activityGuard').textContent=d.guard;
+  $('interfaceTitle').textContent=future?'Handovers in your scenario':'Handovers today';
+  $('flowEvidence').textContent=`This example shows possible handovers. The highlighted steps are suggestions to review with the process owner.`;
+}
+function updateServiceFlow(){
+  const mapOnly=current==='studio'&&tabs.explore==='map';
+  const shown=current==='studio'||(current==='journey'&&tabs.connections==='direct');
+  $('flowHome').hidden=!shown||mapOnly;
+  if(!shown)return;
+  const host=$(mapOnly?'flowFull':'flowHome');
+  if($('serviceFlow').parentElement!==host)host.appendChild($('serviceFlow'));
+  const d=byId[selected];
+  if(flowKey!==key()){
+    if(!keepFilter&&laneFilter!=='All')laneFilter=serviceLane(d);
+    flowKey=key();previewAction=null;
+    $('serviceLinks').open=false;
+    if(tabs.diagram==='future')selectTab('diagram','current');
+  }
+  showServicePaths();
+  renderActivity();
+  const count=new Set([...d.up,...d.down]).size;
+  $('serviceCount').textContent=`All handovers · ${count} linked ${count===1?'process':'processes'}`;
+  $('directNames').innerHTML=['up','down'].map(side=>`<div class="sf-direct"><strong>${side==='up'?'Upstream':'Downstream'}</strong>${d[side].map(id=>`<button data-direct-id="${id}">${esc(byId[id].name)}</button>`).join('')||'None recorded'}</div>`).join('');
+  if($('serviceLinks').open)drawDiagram();
+}
+$('goSteps').onclick=revealActivity;
+$('serviceLinks').ontoggle=()=>{if($('serviceLinks').open)drawDiagram()};
+$('serviceFilters').onclick=e=>{
+  const btn=e.target.closest('[data-lane]');
+  if(!btn)return;
+  laneFilter=btn.dataset.lane;showServicePaths();
+};
+$('servicePaths').onclick=e=>{
+  const btn=e.target.closest('[data-flow-id]');if(!btn)return;
+  const id=btn.dataset.flowId;
+  if(id!==selected){
+    keepFilter=true;
+    try{choose(id)}finally{keepFilter=false}
+  }
+  revealActivity();
+};
+$('directNames').onclick=e=>{
+  const btn=e.target.closest('[data-direct-id]');if(!btn)return;
+  choose(btn.dataset.directId);revealActivity();
+};
+$('activityDiagram').onclick=e=>{
+  const btn=e.target.closest('[data-suggestion]');if(!btn)return;
+  previewAction=btn.dataset.suggestion;
+  renderActivity();
+  $('activityDiagram').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+  $('activityChoice').querySelector('button').scrollIntoView({block:'nearest'});
+};
+$('activityChoice').onclick=e=>{
+  const btn=e.target.closest('[data-use-idea]');if(!btn)return;
+  const m=btn.dataset.useIdea,c=calc(),d=byId[selected],idea=ideaForAction(c,m);
+  previewAction=null;
+  if(!idea.applied){
+    if(track!==idea.route)switchTrack(idea.route);
+    const before=snapshot();
+    if(before.mode!==m)otherActions.set(actionKey(before.mode),before);
+    const next=idea.existing|| (idea.isDefault?defaults(d):{gross:0,added:0,handoff:0,edgeUp:splitTotal(d.up,0),edgeDown:splitTotal(d.down,0)});
+    setState({...before,mode:m,custom:idea.text,gross:next.gross,added:next.added,handoff:next.handoff,wait:next.wait||0,edgeUp:next.edgeUp,edgeDown:next.edgeDown});
+  }
+  navigate('workshop');$('context').open=false;
+  if(!idea.applied)toast(idea.existing?'Draft opened.':idea.isDefault?'Check the starting estimates in Time & volume.':'Suggestion loaded. Add estimates in Time & volume.');
+};
+
+
 [...fields,'custom','fh','rate','rel','months','demo'].forEach(k=>$(k).addEventListener('input',update));
 initReferences();render();drawLog();navigate(location.hash.slice(1),false,false);
 
