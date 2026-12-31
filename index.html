@@ -899,7 +899,7 @@ button.sf-part[aria-pressed=true] .sf-label{font-weight:750}
     </section>
 
     <section class="page panel" id="savedScenarios" aria-labelledby="title" hidden>
-      <div class="top"><h2 id="savedTitle">Saved ideas</h2><div class="flex"><button id="export" class="outline"><svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>Export CSV</button><button class="text-btn danger" id="clear"><svg class="icon" aria-hidden="true"><use href="#ic-trash"/></svg>Clear all</button></div></div>
+      <div class="top"><h2 id="savedTitle">Saved ideas</h2><div class="flex"><button id="export" class="outline"><svg class="icon" aria-hidden="true"><use href="#ic-download"/></svg>Export CSV</button></div></div>
       <div id="log"></div>
       <p class="note" id="storage"></p>
     </section>
@@ -1363,16 +1363,76 @@ function update(){
 function persist(){
   try{localStorage.setItem(storageKey,JSON.stringify(saved));stored=true}catch{stored=false}
 }
-function saveIdea(open){
+
+// Only a salted verifier is kept for the EIN and private password.
+function submitterDialog(owner) {
+  return new Promise(resolve => {
+    const dialog = document.createElement('dialog')
+    dialog.style.cssText='margin:auto;border:none;border-radius:18px;padding:24px;width:min(420px,92vw);box-sizing:border-box;color:#241340;background:white;box-shadow:0 12px 80px #18003455'
+    dialog.setAttribute('aria-labelledby','submission-heading')
+    dialog.innerHTML = '<form autocomplete="off" style="display:grid;gap:14px"><h2 id="submission-heading">'+(owner?'Delete this idea?':'Submit your idea')+'</h2>'+
+      (owner?'':'<label>Your name<input name="author" required maxlength="100"></label>')+
+      '<label>EIN<input name="ein" required maxlength="64" type="password" autocomplete="off"></label>'+
+      '<label>Private deletion password<input name="secret" required type="password" minlength="10" autocomplete="new-password"></label>'+
+      (owner?'Enter the original EIN and deletion password. This cannot be undone.':'Your name and submission date will appear in this browser. Choose a unique password of at least 10 characters. Never use your work password. Keep it for deletion. Your EIN and password are only stored as a combined verification hash.')+
+      '<div role="alert" style="color:#a10c39"></div><div style="display:flex;gap:12px"><button type="button">Cancel</button><button type="submit">'+(owner?'Delete idea':'Save idea')+'</button></div></form>'
+    document.body.append(dialog)
+    const f=dialog.querySelector('form')
+    for(const el of f.querySelectorAll('input,button')) el.style.cssText='display:block;padding:10px;border:1px solid #796a91;border-radius:8px;background:white;color:#361663;font:inherit;'+(el.tagName==='INPUT'?'width:100%;box-sizing:border-box':'cursor:pointer')
+    const ok=f.querySelector('[type=submit]')
+    ok.style.background='#5514b4'
+    ok.style.color='white'
+    f.querySelector('button').onclick=()=>dialog.close()
+    dialog.onclose=()=>{dialog.remove();resolve(null)}
+    f.onsubmit=async event=>{
+      event.preventDefault()
+      const data=new FormData(f), name=data.get('author')?.trim(), ein=data.get('ein').trim(), secret=data.get('secret')
+      const error=f.querySelector('[role=alert]')
+      if((!owner&&!name)||!ein||secret.trim().length<10){error.textContent='Complete all fields and use at least 10 password characters.';return}
+      ok.disabled=true
+      try {
+        const salt=owner?.salt || crypto.randomUUID()
+        const enc=new TextEncoder()
+        const key=await crypto.subtle.importKey('raw',enc.encode(JSON.stringify([ein,secret])),'PBKDF2',false,['deriveBits'])
+        const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:600000,hash:'SHA-256'},key,256)
+        const proof=btoa(String.fromCharCode(...new Uint8Array(bits)))
+        if(owner && proof!==owner.proof){error.textContent='EIN or password incorrect.';return}
+        if(dialog.open){resolve(owner||{name,salt,proof,date:new Date().toISOString()});dialog.close()}
+      } catch {error.textContent='Secure verification is unavailable. Use a modern browser over HTTPS.'}
+      finally {ok.disabled=false}
+    }
+    dialog.showModal()
+  })
+}
+function credit(owner,escape) {
+  return owner ? escape(owner.name)+' · Submitted '+new Date(owner.date).toLocaleDateString('en-GB',{dateStyle:'medium'}) : 'Example'
+}
+
+function refreshIdeas(){
+  if(!stored)return
+  const list=JSON.parse(localStorage.getItem(storageKey)||'[]')
+  saved=list.filter(s=>s&&byId[s.id]&&(s.owner||s.example===true))
+  if(!saved.some(s=>s.example)){
+    const c=calcState(defaults(byId.p01,'small'))
+    saved.unshift({...c,id:'p01',track:'small',example:true,fin:financial(c.hours),assumptions:params()})
+    persist()
+  }
+}
+window.addEventListener('storage',e=>{if(e.key===storageKey){refreshIdeas();drawLog()}})
+async function saveIdea(open){
   if(!$('custom').value.trim())return guideToChange();
   let c=calc();
-  saved.push({...c,id:selected,track,fin:financial(c.hours),assumptions:params()});
+  const record={...c,id:selected,track,fin:financial(c.hours),assumptions:params()};
+  record.owner=await submitterDialog();
+  if(!record.owner)return;
+  refreshIdeas();
+  saved.push(record);
   persist();drawLog();
   if(open)navigate('savedScenarios');
   toast(stored?'Idea saved in this browser.':'Stored for this session only. Export CSV to keep a copy.',!open);
 }
 function drawLog(){
-  $('count').textContent=saved.length;$('clear').disabled=!saved.length;
+  $('count').textContent=saved.length;
   $('export').textContent=saved.length?'Export CSV':'Export current idea';
   $('export').insertAdjacentHTML('afterbegin',icon('download'));
   $('savedTitle').textContent=`${saved.length} saved ${saved.length===1?'idea':'ideas'}`;
@@ -1380,15 +1440,21 @@ function drawLog(){
   $('log').innerHTML=saved.length?saved.map((s,i)=>{
     const f=s.fin||financial(s.hours);
     return `<article class="idea"><div class="top"><h3>${esc(byId[s.id].name)}</h3><span class="subtle">${s.track==='tech'?'Tools &amp; automation':'Ways of working'} · ${esc(s.mode)}</span></div>
-      <p>${esc(s.custom)}</p><div class="top"><div class="flex"><span class="tag">${fmt(s.total)} min / case</span><span class="tag">${s.known?fmt(s.hours,0)+' h / year':'No annual volume'}</span><span class="tag">${gbp(f.annual)} annualised TLC</span></div>
-      <div class="flex"><button class="mini" data-load="${i}">Open idea ${icon('arrow')}</button><button class="text-btn danger" data-del="${i}">Remove</button></div></div>
+      <p>${esc(s.custom)}</p><p class="subtle">${credit(s.owner,esc)}</p><div class="top"><div class="flex"><span class="tag">${fmt(s.total)} min / case</span><span class="tag">${s.known?fmt(s.hours,0)+' h / year':'No annual volume'}</span><span class="tag">${gbp(f.annual)} annualised TLC</span></div>
+      <div class="flex"><button class="mini" data-load="${i}">Open idea ${icon('arrow')}</button>${s.owner?'<button class="text-btn danger" data-del="'+i+'">Delete</button>':''}</div></div>
       <details><summary>See breakdown ${icon('chevronDown')}</summary><div class="metrics">${metricHTML([['Your team',fmt(s.own)+' min'],['Upstream',fmt(s.up)+' min'],['Downstream',fmt(s.down)+' min'],['Annual handovers',s.known?fmt(s.hands,0):'—'],['FTE',mfmt(f.fte)],['TLR',mfmt(f.tlr)],['FY TLC',gbp(f.tlc)]])}</div></details></article>`
   }).join(''):`<div class="empty"><span class="ico">${icon('bookmark')}</span><h3>Keep your ideas here</h3><p>Save an idea from any step to compare it with another.</p><button class="outline" data-go="${lastStep}">Continue your scenario ${icon('arrow')}</button></div>`;
 }
-$('log').onclick=e=>{
+$('log').onclick=async e=>{
   let b=e.target.closest('[data-load],[data-del]');if(!b)return;
   if(b.hasAttribute('data-del')){
-    if(confirm('Remove this saved idea?')){saved.splice(+b.dataset.del,1);persist();drawLog()}
+    const owner=saved[+b.dataset.del]?.owner
+    if(owner && await submitterDialog(owner)){
+      refreshIdeas()
+      saved=saved.filter(s=>s.owner?.salt!==owner.salt)
+      persist();drawLog()
+      if(!stored)toast('Deletion could not be saved.')
+    }
     return;
   }
   const s=saved[+b.dataset.load],p=s.assumptions;
@@ -1401,7 +1467,7 @@ $('log').onclick=e=>{
 };
 $('save').onclick=()=>saveIdea(false);
 $('export').onclick=exportCSV;
-$('clear').onclick=()=>{if(confirm('Clear all saved ideas from this browser?')){saved=[];persist();drawLog()}};
+
 
 /* A separate model for the wider process, independent of the activity estimate. */
 function drawWider(){
@@ -1659,7 +1725,7 @@ $('activityChoice').onclick=e=>{
 
 
 [...fields,'custom','fh','rate','rel','months','demo'].forEach(k=>$(k).addEventListener('input',update));
-initReferences();render();drawLog();navigate(location.hash.slice(1),false,false);
+initReferences();render();try{refreshIdeas()}catch{stored=false}drawLog();navigate(location.hash.slice(1),false,false);
 
 
 </script>
